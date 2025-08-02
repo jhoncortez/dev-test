@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  web:
+    image: php:8.2-apache
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www/html
+    depends_on:
+      - db
+    environment:
+      - MYSQL_HOST=db
+      - PHP_MYSQLND=1
+      - PHP_PDO_MYSQL=1
+      - MYSQLI_DEFAULT_SOCKET=/var/run/mysqld/mysqld.sock
+    command: bash -c "docker-php-ext-install pdo_mysql && apache2-foreground"
+
+  db:
+    image: mysql:8.0
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=empleados_db
+      - MYSQL_USER=empleados_user
+      - MYSQL_PASSWORD=password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    depends_on:
+      - db
+    ports:
+      - "8081:80"
+    environment:
+      - PMA_HOST=db
+      - MYSQL_ROOT_PASSWORD=root
+
+volumes:
+  mysql-data:

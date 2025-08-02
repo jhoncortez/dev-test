@@ -1,0 +1,112 @@
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background-color: #f0f0f0;
+}
+
+td {
+  background-color: #fff;
+}
+
+th:first-child, td:first-child {
+  padding-left: 20px;
+}
+
+th:last-child, td:last-child {
+  padding-right: 20px;
+}
+
+table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+table tr:hover {
+  background-color: #e0e0e0;
+}
+
+.form-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.form-column {
+  width: 50%;
+}
+
+.form-column:first-child {
+  text-align: right;
+  padding-right: 20px;
+}
+
+.form-column:last-child {
+  padding-left: 20px;
+}
+
+label {
+  font-weight: bold;
+}
+
+input[type="text"], select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+input[type="radio"] {
+  margin-right: 10px;
+}
+
+input[type="checkbox"] {
+  margin-right: 10px;
+}
+
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button[type="submit"] {
+  background-color: #4CAF50;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: #3e8e41;
+}
+    .container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .msg {
+        width: 100%;
+        padding: 10px;
+        color: fff;
+    }
+    .obligatorio {
+        background-color: rgb(139, 212, 212);
+    }
+    .error {
+        background-color: rgb(255, 163, 240);
+    }
+    .success {
+        background-color: rgb(150, 243, 247);
+    }
